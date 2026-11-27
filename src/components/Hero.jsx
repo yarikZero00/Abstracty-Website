@@ -1,0 +1,41 @@
+import Button from './Button'
+import background from '../assets/background.png'
+import logo from '../assets/logo.png'
+import './Hero.css'
+
+export default function Hero() {
+  return (
+    <section
+      id="top"
+      className="hero"
+      style={{ backgroundImage: `url(${background})` }}
+    >
+      <div className="hero__content">
+        <div className="hero__left">
+          <h1 className="hero__title">Abstracty</h1>
+
+          <p className="hero__subtitle">
+            Автоматизуємо бізнес за допомогою веб-сайтів та Telegram-ботів
+          </p>
+
+          <div className="hero__buttons">
+            <Button variant="dark" size="lg" href="#contacts">
+                Обговорити проєкт
+            </Button>
+            <Button variant="light" size="lg" href="#cases">
+                Наші кейси
+            </Button>
+            </div>
+        </div>
+
+        <div className="hero__right">
+          <img src={logo} alt="Логотип Abstracty" className="hero__logo" />
+        </div>
+      </div>
+
+      <a href="#about" className="hero__scroll" aria-label="Прокрутити вниз">
+        <span />
+      </a>
+    </section>
+  )
+}

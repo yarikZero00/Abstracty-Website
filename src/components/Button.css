@@ -1,0 +1,60 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Сірий шар, який плавно піднімається знизу вгору */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn--md {
+  padding: 16px 32px;
+  font-size: 1rem;
+}
+
+.btn--sm {
+  padding: 10px 22px;
+  font-size: 0.9rem;
+}
+
+.btn--lg {
+  padding: 20px 44px;
+  font-size: 1.15rem;
+}
+
+/* Біла кнопка з чорним текстом */
+.btn--light {
+  --btn-hover: #b3b3b3;
+  background: #fff;
+  color: #000;
+}
+
+/* Чорна кнопка з білим контуром і білим текстом */
+.btn--dark {
+  --btn-hover: #5c5c5c;
+  background: #000;
+  border-color: #fff;
+  color: #fff;
+}
