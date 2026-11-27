@@ -1,11 +1,11 @@
 /* Дозволяє плавно анімувати зміну кольору через змінні */
-@property --item-bg {
+@property --tab-bg {
   syntax: '<color>';
   inherits: true;
   initial-value: #e8e8e8;
 }
 
-@property --item-text {
+@property --tab-text {
   syntax: '<color>';
   inherits: true;
   initial-value: #666666;
@@ -57,6 +57,7 @@
 .about__brand {
   font-family: 'Unbounded', sans-serif;
   font-weight: 600;
+  color: #680082; /* колір слова Abstracty */
 }
 
 .about__text {
@@ -76,68 +77,66 @@
   background: #0a0a0a;
 }
 
-/* ---------- Accordion у стилі вкладок Chrome ---------- */
+/* ---------- Вкладки у стилі Chrome ---------- */
 .tabs {
+  --time: 0.6s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Колір кожної вкладки та її панелі */
+.tabs__tab--1,
+.tabs__panel--1 {
+  --c: #b300ff;
+}
+
+.tabs__tab--2,
+.tabs__panel--2 {
+  --c: #56007b; /* колір другої вкладки */
+}
+
+.tabs__tab--3,
+.tabs__panel--3 {
+  --c: #111111;
+}
+
+/* Ряд вкладок: завжди на місці */
+.tabs__bar {
+  position: relative;
+  z-index: 5;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.tabs__item {
-  --item-bg: #e8e8e8;
-  --item-text: #666666;
-  transition:
-    --item-bg 0.45s ease,
-    --item-text 0.45s ease;
-}
-
-.tabs__item.is-open {
-  --item-bg: #0a0a0a;
-  --item-text: #ffffff;
-}
-
-/* Порожнє місце праворуч від вкладки не реагує на курсор */
-.tabs__row {
-  display: flex;
-  pointer-events: none;
+  gap: 4px;
 }
 
 .tabs__tab {
+  --tab-bg: #e8e8e8;
+  --tab-text: #666666;
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   height: 48px;
-  padding: 0 28px 0 22px;
+  padding: 0 24px 0 20px;
   border: none;
   border-radius: 16px 16px 0 0;
-  background: var(--item-bg);
-  color: var(--item-text);
+  background: var(--tab-bg);
+  color: var(--tab-text);
   font-family: 'Manrope', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  pointer-events: auto;
+  transition:
+    --tab-bg 0.45s ease,
+    --tab-text 0.45s ease;
 }
 
-/* Закруглений "перехід" від вкладки до панелі, як у Chrome */
-.tabs__tab::after {
-  content: '';
-  position: absolute;
-  right: -16px;
-  bottom: 0;
-  width: 16px;
-  height: 16px;
-  background: radial-gradient(
-    circle at 100% 0,
-    transparent 15.5px,
-    var(--item-bg) 16px
-  );
-  pointer-events: none;
+.tabs__tab.is-active {
+  --tab-bg: var(--c);
+  --tab-text: #ffffff;
+  z-index: 2;
 }
 
 .tabs__tab:focus-visible {
-  outline: 2px solid #0a0a0a;
+  outline: 2px solid #7000fa;
   outline-offset: 3px;
 }
 
@@ -146,42 +145,114 @@
   opacity: 0.5;
 }
 
-/* Панель: у закритому стані лишається тонка смужка */
-.tabs__panel {
+/* Закруглені переходи вкладки в панель, як у Chrome */
+.tabs__tab::before,
+.tabs__tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tabs__tab::before {
+  left: -16px;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent 15.5px,
+    var(--tab-bg) 16px
+  );
+}
+
+.tabs__tab::after {
+  right: -16px;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent 15.5px,
+    var(--tab-bg) 16px
+  );
+}
+
+.tabs__tab.is-active::before,
+.tabs__tab.is-active::after {
+  opacity: 1;
+}
+
+.tabs__tab:first-child::before {
+  display: none;
+}
+
+/* ---------- Область з панелями ---------- */
+.tabs__stage {
   display: grid;
-  grid-template-rows: 0fr;
-  min-height: 12px;
-  border-radius: 0 24px 24px 24px;
-  background: var(--item-bg);
-  color: var(--item-text);
-  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 230px;
 }
 
-.tabs__item.is-open .tabs__panel {
-  grid-template-rows: 1fr;
+.tabs__panel {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  border-radius: 24px;
+  background: var(--c);
+  color: #fff;
+
+  /* Закрита панель: схована зверху */
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--time) var(--ease),
+    visibility 0s var(--time);
 }
 
-.tabs__inner {
-  min-height: 0;
-  overflow: hidden;
+/* Під першою вкладкою кут панелі прямий */
+.tabs__panel--1 {
+  border-top-left-radius: 0;
+}
+
+/* Нова панель виїжджає зверху вниз */
+.tabs__panel.is-active {
+  z-index: 3;
+  visibility: visible;
+  clip-path: inset(0);
+  transition:
+    clip-path var(--time) var(--ease),
+    visibility 0s;
+}
+
+/* Попередня панель лежить під новою, поки та не закриє її повністю */
+.tabs__panel.is-prev {
+  z-index: 2;
+  visibility: visible;
+  clip-path: inset(0);
+  animation: panelOut 0s linear var(--time) forwards;
+}
+
+@keyframes panelOut {
+  to {
+    visibility: hidden;
+  }
 }
 
 .tabs__text {
-  min-height: 180px;
   padding: 36px 40px 44px;
   font-size: 1.1rem;
   line-height: 1.7;
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 0.35s ease,
-    transform 0.5s ease;
+    opacity 0.3s ease,
+    transform 0.4s ease;
 }
 
-.tabs__item.is-open .tabs__text {
+.tabs__panel.is-active .tabs__text {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 0.15s;
+  transition:
+    opacity 0.4s ease 0.25s,
+    transform 0.5s ease 0.25s;
 }
 
 /* ---------- Адаптив ---------- */
@@ -192,6 +263,18 @@
 
   .about__inner {
     grid-template-columns: 1fr;
+  }
+
+  .tabs__tab {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+
+  .tabs__num {
+    display: none;
   }
 
   .tabs__text {

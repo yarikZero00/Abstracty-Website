@@ -4,33 +4,37 @@ import './About.css'
 const items = [
   {
     title: 'Наш підхід',
-    text: 'Думайте про нас як про магічну паличку яка робить все що ви захочете. Ми хочемо від вас як можна детальніше продуману бізнес ідею, після чого ми на високому рівні перетворимо її в цифрову, позбавивши вас від будь-яких технічних нюансів',
+    text: 'Думайте про нас як про магічну паличку, яка втілює в життя все, чого ви забажаєте. Ми очікуємо від вас лише детально продуману бізнес-ідею, а її ми на високому рівні перетворимо на цифровий продукт, позбавивши вас усіх технічних турбот.',
   },
   {
     title: 'Індивідуальність',
-    text: 'Підбираємо рішення індивідуально відповідно до потреб проєкту, а також наперед впроваджуємо заходи які дадуть змогу легко розширити проєкт в майбутньому, якщо ви цього захочете',
+    text: 'Підбираємо рішення індивідуально, відповідно до потреб кожного проєкту, а також заздалегідь впроваджуємо заходи, які дадуть змогу легко розширити його в майбутньому, якщо виникне така потреба.',
   },
   {
     title: 'Комунікація',
-    text: "Активно підтримуємо зв'язок із клієнтом протягом роботи над проєктом для досягнення якнайліпшого результату",
+    text: "Підтримуємо постійний зв'язок із клієнтом протягом усієї роботи над проєктом, щоб досягти якнайкращого результату.",
   },
 ]
 
 export default function About() {
-  const [active, setActive] = useState(0)
+  // active — відкрита вкладка, prev — попередня (лишається під новою, поки та виїжджає)
+  const [view, setView] = useState({ active: 0, prev: null })
   const timer = useRef(null)
+
+  const select = (i) =>
+    setView((v) => (v.active === i ? v : { active: i, prev: v.active }))
 
   // Невелика затримка, щоб вкладки не смикалися, коли курсор просто проїжджає повз
   const openWithDelay = (i) => {
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setActive(i), 90)
+    timer.current = setTimeout(() => select(i), 90)
   }
 
   const cancelDelay = () => clearTimeout(timer.current)
 
   const openNow = (i) => {
     clearTimeout(timer.current)
-    setActive(i)
+    select(i)
   }
 
   return (
@@ -54,46 +58,50 @@ export default function About() {
           <span className="about__accent" />
         </div>
 
-        {/* ---------- Права частина: accordion у вигляді вкладок ---------- */}
+        {/* ---------- Права частина: вкладки у стилі Chrome ---------- */}
         <div className="tabs">
-          {items.map((item, i) => {
-            const isOpen = i === active
-
-            return (
-              <div
+          <div className="tabs__bar" role="tablist">
+            {items.map((item, i) => (
+              <button
                 key={item.title}
-                className={`tabs__item ${isOpen ? 'is-open' : ''}`}
+                type="button"
+                role="tab"
+                id={`tab-${i}`}
+                aria-selected={i === view.active}
+                aria-controls={`panel-${i}`}
+                className={`tabs__tab tabs__tab--${i + 1} ${
+                  i === view.active ? 'is-active' : ''
+                }`}
                 onMouseEnter={() => openWithDelay(i)}
                 onMouseLeave={cancelDelay}
+                onClick={() => openNow(i)}
+                onFocus={() => openNow(i)}
               >
-                <div className="tabs__row">
-                  <button
-                    type="button"
-                    id={`tab-${i}`}
-                    className="tabs__tab"
-                    aria-expanded={isOpen}
-                    aria-controls={`panel-${i}`}
-                    onClick={() => openNow(i)}
-                    onFocus={() => openNow(i)}
-                  >
-                    <span className="tabs__num">0{i + 1}</span>
-                    <span>{item.title}</span>
-                  </button>
-                </div>
+                <span className="tabs__num">0{i + 1}</span>
+                <span>{item.title}</span>
+              </button>
+            ))}
+          </div>
 
+          <div className="tabs__stage">
+            {items.map((item, i) => {
+              const state =
+                i === view.active ? 'is-active' : i === view.prev ? 'is-prev' : ''
+
+              return (
                 <div
+                  key={item.title}
                   id={`panel-${i}`}
-                  role="region"
+                  role="tabpanel"
                   aria-labelledby={`tab-${i}`}
-                  className="tabs__panel"
+                  aria-hidden={i !== view.active}
+                  className={`tabs__panel tabs__panel--${i + 1} ${state}`}
                 >
-                  <div className="tabs__inner">
-                    <p className="tabs__text">{item.text}</p>
-                  </div>
+                  <p className="tabs__text">{item.text}</p>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
