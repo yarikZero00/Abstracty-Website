@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import botsBackground from '../assets/bots_background.png'
 import websitesBackground from '../assets/websites_background.jpg'
 import developmentBackground from '../assets/development/background.png'
@@ -55,9 +55,34 @@ function goToContacts(service) {
     ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+// Телефони, вузькі екрани та сенсорні пристрої: без анімацій наведення.
+// Має збігатися з медіа-запитом "БЕЗ АНІМАЦІЙ" у Services.css
+const MOBILE_QUERY = '(max-width: 900px), (hover: none)'
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(MOBILE_QUERY).matches,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY)
+    const onChange = (e) => setIsMobile(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return isMobile
+}
+
 export default function Services() {
   // Індекс картки, на яку наведено курсор (null — жодна)
   const [hovered, setHovered] = useState(null)
+  const isMobile = useIsMobile()
+
+  // При переході на мобільний режим скидаємо стан наведення
+  useEffect(() => {
+    if (isMobile) setHovered(null)
+  }, [isMobile])
 
   return (
     <section
@@ -71,36 +96,41 @@ export default function Services() {
         className="services__bg"
         style={{ backgroundImage: `url(${background})` }}
       />
-      <div
-        className="services__bg services__bg--alt services__bg--telegram"
-        style={{ backgroundImage: `url(${botsBackground})` }}
-      />
-      <div
-        className="services__bg services__bg--alt services__bg--websites"
-        style={{ backgroundImage: `url(${websitesBackground})` }}
-      />
-      <div
-        className="services__bg services__bg--alt services__bg--development"
-        style={{ backgroundImage: `url(${developmentBackground})` }}
-      />
-
-      {/* Telegram-боти: фрагмент чату */}
-      <img src={botChat} alt="" className="services__tg" />
-
-      {/* Вебсайти: посилання, курсор і ноутбук */}
-      {/* <img src={websitesUrl} alt="" className="float float--url" /> */}
-      {/* <img src={handCursor} alt="" className="float float--cursor" /> */}
-      <img src={websitesLaptop} alt="" className="float float--laptop" />
-
-      {/* Інтеграції та backend: 5 картинок, що по черзі виїжджають з лівого нижнього кута */}
-      {devShapes.map(({ n, src }) => (
-        <img
-          key={n}
-          src={src}
-          alt=""
-          className={`dev dev--${n}`}
+      {/* Додаткові фони та анімовані картинки — лише на комп'ютері */}
+      {!isMobile && (
+        <>
+        <div
+          className="services__bg services__bg--alt services__bg--telegram"
+          style={{ backgroundImage: `url(${botsBackground})` }}
         />
-      ))}
+        <div
+          className="services__bg services__bg--alt services__bg--websites"
+          style={{ backgroundImage: `url(${websitesBackground})` }}
+        />
+        <div
+          className="services__bg services__bg--alt services__bg--development"
+          style={{ backgroundImage: `url(${developmentBackground})` }}
+        />
+
+        {/* Telegram-боти: фрагмент чату */}
+        <img src={botChat} alt="" className="services__tg" />
+
+        {/* Вебсайти: посилання, курсор і ноутбук */}
+        {/* <img src={websitesUrl} alt="" className="float float--url" /> */}
+        {/* <img src={handCursor} alt="" className="float float--cursor" /> */}
+        <img src={websitesLaptop} alt="" className="float float--laptop" />
+
+        {/* Інтеграції та backend: 5 картинок, що по черзі виїжджають з лівого нижнього кута */}
+        {devShapes.map(({ n, src }) => (
+          <img
+            key={n}
+            src={src}
+            alt=""
+            className={`dev dev--${n}`}
+          />
+        ))}
+        </>
+      )}
 
       <div className="services__inner">
         <h2 className="services__heading">Послуги</h2>
@@ -113,13 +143,13 @@ export default function Services() {
             return (
               <article
                 key={card.title}
-                tabIndex={0}
+                tabIndex={isMobile ? undefined : 0}
                 className={`card ${isActive ? 'is-active' : ''} ${
                   isDimmed ? 'is-dimmed' : ''
                 }`}
-                onMouseEnter={() => setHovered(i)}
+                onMouseEnter={() => !isMobile && setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                onFocus={() => setHovered(i)}
+                onFocus={() => !isMobile && setHovered(i)}
                 onBlur={() => setHovered(null)}
               >
                 <h3 className="card__title">{card.title}</h3>

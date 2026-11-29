@@ -603,8 +603,102 @@
   }
 }
 
-@media (max-width: 600px) {
+/* ================================================================
+   МОБІЛЬНА ВЕРСІЯ (екрани до 900px)
+   Картки стають вертикально одна під одною.
+   ================================================================ */
+@media (max-width: 900px) {
+  .services {
+    --card-min-height: 0px;
+    --card-radius: 22px;
+  }
+
   .services__inner {
-    padding: 80px 20px;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 90px 20px 64px;
+  }
+
+  .services__heading {
+    margin-bottom: 32px;
+  }
+
+  .services__cards {
+    grid-template-columns: 1fr; /* одна колонка */
+    gap: 20px;
+  }
+
+  .card {
+    gap: 18px;
+    padding: 28px 22px 24px;
+  }
+
+  .card__title {
+    min-height: 0;
+    font-size: 1.15rem;
+  }
+
+  .card__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .card__text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .card__button {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ================================================================
+   БЕЗ АНІМАЦІЙ для телефонів і сенсорних екранів:
+   ховаємо картинки та додаткові фони, прибираємо ефекти карток.
+   ================================================================ */
+@media (max-width: 900px), (hover: none) {
+  .services__bg--alt,
+  .services__tg,
+  .float,
+  .dev {
+    display: none;
+  }
+
+  .card,
+  .card__button {
+    cursor: default;
+    transition: none;
+  }
+
+  .card.is-active,
+  .card.is-dimmed {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .card.is-dimmed::after {
+    animation: none;
+  }
+
+  /* Кнопка: без ефекту наведення, лише короткий відгук при натисканні */
+  .card__button {
+    cursor: pointer;
+  }
+
+  .card__button:hover,
+  .card__button:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    transform: none;
+  }
+
+  .card__button:active {
+    background: #fff;
+    color: #000;
   }
 }

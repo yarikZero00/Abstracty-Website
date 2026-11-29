@@ -136,24 +136,67 @@
   }
 }
 
-/* ---------- Адаптив ---------- */
+/* ---------- Адаптив (телефони) ---------- */
 @media (max-width: 900px) {
   .hero {
     height: auto;
-    min-height: calc(100svh - 56px);
-    padding-bottom: 80px;
+    min-height: 0; /* секція більше не тягнеться на весь екран, її висоту задає вміст */
+    padding-bottom: 56px; /* скільки фону лишається під кнопками (менше число — коротша секція) */
   }
 
   .hero__content {
     grid-template-columns: 1fr;
-    padding: 40px 20px 0;
+    gap: 14px; /* відстань між логотипом і текстом (менше число — ближче) */
+    padding: 20px 20px 0;
   }
 
   .hero__right {
     order: -1;
   }
 
+  /* Логотип: менший, щоб текст і кнопки одразу влазили на екран */
   .hero__logo {
-    width: min(70%, 280px);
+    width: auto;
+    height: min(26svh, 210px);
+    max-width: 70%;
+    max-height: none;
+  }
+
+  .hero__left {
+    padding-right: 0;
+  }
+
+  .hero__title {
+    font-size: clamp(1.3rem, 5.6vw, 1.8rem);
+    line-height: 1.2;
+  }
+
+  .hero__subtitle {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  .hero__buttons {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* Кнопки: компактніші (перебивають розмір "lg" з Button) */
+  .hero .hero__buttons > * {
+    height: auto;
+    min-height: 0;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Низькі екрани (невеликі телефони): ще компактніше */
+@media (max-width: 900px) and (max-height: 700px) {
+  .hero__logo {
+    height: min(20svh, 150px);
+  }
+
+  .hero__content {
+    padding-top: 12px;
   }
 }
