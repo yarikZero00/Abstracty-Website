@@ -31,10 +31,11 @@
 }
 
 .hero__title {
+  max-width: 680px; /* щоб довгий заголовок переносився на рядки охайно */
   font-family: 'Unbounded', sans-serif;
-  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-size: clamp(1.8rem, 3.4vw, 3.3rem); /* розмір заголовка */
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.15;
   color: #fff;
 }
 
@@ -156,4 +157,3 @@
     width: min(70%, 280px);
   }
 }
-

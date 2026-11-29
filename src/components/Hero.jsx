@@ -12,18 +12,20 @@ export default function Hero() {
     >
       <div className="hero__content">
         <div className="hero__left">
-          <h1 className="hero__title">Abstracty</h1>
+          <h1 className="hero__title">
+            Автоматизація бізнесу за допомогою веб-сайтів та Telegram-ботів
+          </h1>
 
           <p className="hero__subtitle">
-            Автоматизуємо бізнес за допомогою веб-сайтів та Telegram-ботів
+            Студія веб-розробки Abstracty - оцифруйте ваш бізнес
           </p>
 
           <div className="hero__buttons">
             <Button variant="dark" size="lg" href="#contacts">
                 Обговорити проєкт
             </Button>
-            <Button variant="light" size="lg" href="#cases">
-                Наші кейси
+            <Button variant="light" size="lg" href="#services">
+                Наші послуги
             </Button>
             </div>
         </div>

@@ -18,16 +18,19 @@ import './Services.css'
 const cards = [
   {
     title: 'Telegram-боти',
+    service: 'Telegram-bot', // значення, яке підставиться в поле "Послуга" у формі
     icon: telegramIcon,
     text: 'Створюємо гнучких ботів різної складності та унікальним функціоналом. Для зручного адміністрування бота створюється адмін-панель прямо в середині нього',
   },
   {
     title: 'Вебсайти',
+    service: 'Вебсайт',
     icon: webIcon,
     text: 'Розробляємо односторінкові та багатосторінкові складні сайти під потреби вашого бізнесу: від лендінгів до онлайн магазинів',
   },
   {
     title: 'Інтеграції та backend-розробка',
+    service: 'Backend-розробка',
     icon: developingIcon,
     text: 'Інтегруємо різні інструменти та API, створюємо веб-застосунки та проектуємо backend-системи під них',
   },
@@ -43,6 +46,14 @@ const devShapes = [
   { n: 4, src: shape2 },
   { n: 5, src: shape1 },
 ]
+
+// Передає обрану послугу в компонент Contacts і прокручує сторінку до форми
+function goToContacts(service) {
+  window.dispatchEvent(new CustomEvent('select-service', { detail: service }))
+  document
+    .getElementById('contacts')
+    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 export default function Services() {
   // Індекс картки, на яку наведено курсор (null — жодна)
@@ -114,6 +125,13 @@ export default function Services() {
                 <h3 className="card__title">{card.title}</h3>
                 <img src={card.icon} alt="" className="card__icon" />
                 <p className="card__text">{card.text}</p>
+                <button
+                  type="button"
+                  className="card__button"
+                  onClick={() => goToContacts(card.service)}
+                >
+                  Обговорити
+                </button>
               </article>
             )
           })}

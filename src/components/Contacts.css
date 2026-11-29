@@ -1,0 +1,313 @@
+/* Шрифт, максимально близький до Telegram (Roboto) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+.contacts {
+  /* ================== НАЛАШТУВАННЯ ================== */
+  --accent: #7000fa;       /* акцентний колір (кнопка, фокус) */
+  --accent-dark: #4c0087;
+  --line: rgba(0, 0, 0, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* ================================================== */
+
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #000;
+}
+
+/* ---------- Декор: сітка з сірих точок ---------- */
+.contacts__grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* колір точок, розмір точки і відстань між ними */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.22) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  /* маска: точки по всій секції, затухають лише ближче до країв */
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ---------- Каркас ---------- */
+.contacts__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 120px) 40px;
+}
+
+/* ---------- Ліва частина ---------- */
+.contacts__heading {
+  margin-bottom: 40px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #000;
+}
+
+/* ---------- Форма ---------- */
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form__field {
+  display: grid;
+  gap: 8px;
+}
+
+.form__field span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.form__field input,
+.form__field select,
+.form__field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 1rem;
+  color: #000;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.form__field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form__field input::placeholder,
+.form__field textarea::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.form__field input:focus,
+.form__field select:focus,
+.form__field textarea:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(112, 0, 250, 0.12);
+}
+
+.form__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  justify-self: start;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 999px;
+  background: #000;
+  font: inherit;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    transform 0.35s var(--ease);
+}
+
+.form__button:hover:not(:disabled) {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.form__button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form__arrow {
+  transition: transform 0.35s var(--ease);
+}
+
+.form__button:hover:not(:disabled) .form__arrow {
+  transform: translateX(5px);
+}
+
+.form__result {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+}
+
+.form__result--success {
+  color: #1a8f3c;
+}
+
+.form__result--error {
+  color: #d62d2d;
+}
+
+/* ---------- Права частина: список контактів ---------- */
+.contacts__right {
+  display: flex;
+  justify-content: center;
+}
+
+.links {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  padding: 8px 36px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.links__item {
+  display: grid;
+  grid-template-columns: 110px 48px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line); /* тонка горизонтальна лінія */
+}
+
+.links__item:last-child {
+  border-bottom: none;
+}
+
+.links__label {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #000;
+}
+
+/* Telegram — шрифт як у справжнього Telegram (Roboto) */
+.links__label--telegram {
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #229ed9;
+}
+
+.links__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  transition: transform 0.4s var(--ease);
+}
+
+.links__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.links__icon--mail,
+.links__icon--phone {
+  padding: 11px;
+  background: #000;
+  color: #fff;
+}
+
+.links__icon--telegram {
+  border-radius: 50%;
+}
+
+.links__item:hover .links__icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.links__link {
+  position: relative;
+  justify-self: start;
+  font-size: 1.1rem;
+  color: #000;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+/* Підкреслення, що з'являється зліва направо при наведенні */
+.links__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.links__link:hover {
+  color: var(--accent);
+}
+
+.links__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1000px) {
+  .contacts__inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacts__inner {
+    padding: 80px 20px;
+  }
+
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .links {
+    padding: 4px 20px;
+  }
+
+  .links__item {
+    grid-template-columns: 90px 40px 1fr;
+    gap: 14px;
+  }
+
+  .links__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .links__label {
+    font-size: 1.05rem;
+  }
+
+  .links__link {
+    font-size: 0.95rem;
+  }
+}

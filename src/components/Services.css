@@ -65,72 +65,83 @@
      --devN-z        — шар (більше число — поверх інших)
      ================================================================ */
 
-/* ----- Картинка 1 (shape1) ----- */
---dev1-height: 26%;
---dev1-left: 18%;
---dev1-bottom: 1%;
---dev1-rotate: 90deg;
---dev1-flip: 1;
---dev1-from-x: -120%;
---dev1-from-y: 120%;
---dev1-delay: 1s;
---dev1-time: 0.9s;
---dev1-opacity: 1;
---dev1-z: 1;
-
-/* ----- Картинка 2 (shape2) ----- */
---dev2-height: 45%;
---dev2-left: 19%;
---dev2-bottom: 3%;
---dev2-rotate: 90deg;
---dev2-flip: 1;
---dev2-from-x: -150%;
---dev2-from-y: 150%;
---dev2-delay: 0.75s;
---dev2-time: 0.9s;
---dev2-opacity: 1;
---dev2-z: 1;
-
-/* ----- Картинка 3 (shape3) ----- */
---dev3-height: 33%;
---dev3-left: 26%;
---dev3-bottom: 19%;
---dev3-rotate: 90deg;
---dev3-flip: 1;
---dev3-from-x: -180%;
---dev3-from-y: 180%;
---dev3-delay: 0.5s;
---dev3-time: 0.9s;
---dev3-opacity: 1;
---dev3-z: 1;
-
-/* ----- Картинка 4 (shape2, вдруге) ----- */
---dev4-height: 45%;
---dev4-left: 28%;
---dev4-bottom: 22%;
---dev4-rotate: 90deg;
---dev4-flip: 1;
---dev4-from-x: -210%;
---dev4-from-y: 150%;
---dev4-delay: 0.25s;
---dev4-time: 0.9s;
---dev4-opacity: 1;
---dev4-z: 1;
-
-/* ----- Картинка 5 (shape1, вдруге) ----- */
---dev5-height: 28%;
---dev5-left: 35%;
---dev5-bottom: 42%;
---dev5-rotate: 90deg;
---dev5-flip: 1;
---dev5-from-x: -240%;
---dev5-from-y: 120%;
---dev5-delay: 0s;
---dev5-time: 0.9s;
---dev5-opacity: 1;
---dev5-z: 1;
+  /* ----- Картинка 1 (shape1) ----- */
+  --dev1-height: 26%;
+  --dev1-left: 18%;
+  --dev1-bottom: 1%;
+  --dev1-rotate: 90deg;
+  --dev1-flip: 1;
+  --dev1-from-x: -120%;
+  --dev1-from-y: 120%;
+  --dev1-delay: 0.48s;
+  --dev1-time: 0.9s;
+  --dev1-opacity: 1;
+  --dev1-z: 1;
+  
+  /* ----- Картинка 2 (shape2) ----- */
+  --dev2-height: 45%;
+  --dev2-left: 19%;
+  --dev2-bottom: 3%;
+  --dev2-rotate: 90deg;
+  --dev2-flip: 1;
+  --dev2-from-x: -150%;
+  --dev2-from-y: 150%;
+  --dev2-delay: 0.36s;
+  --dev2-time: 0.9s;
+  --dev2-opacity: 1;
+  --dev2-z: 1;
+  
+  /* ----- Картинка 3 (shape3) ----- */
+  --dev3-height: 33%;
+  --dev3-left: 26%;
+  --dev3-bottom: 19%;
+  --dev3-rotate: 90deg;
+  --dev3-flip: 1;
+  --dev3-from-x: -180%;
+  --dev3-from-y: 180%;
+  --dev3-delay: 0.24s;
+  --dev3-time: 0.9s;
+  --dev3-opacity: 1;
+  --dev3-z: 1;
+  
+  /* ----- Картинка 4 (shape2, вдруге) ----- */
+  --dev4-height: 45%;
+  --dev4-left: 28%;
+  --dev4-bottom: 22%;
+  --dev4-rotate: 90deg;
+  --dev4-flip: 1;
+  --dev4-from-x: -210%;
+  --dev4-from-y: 150%;
+  --dev4-delay: 0.12s;
+  --dev4-time: 0.9s;
+  --dev4-opacity: 1;
+  --dev4-z: 1;
+  
+  /* ----- Картинка 5 (shape1, вдруге) ----- */
+  --dev5-height: 28%;
+  --dev5-left: 35%;
+  --dev5-bottom: 42%;
+  --dev5-rotate: 90deg;
+  --dev5-flip: 1;
+  --dev5-from-x: -240%;
+  --dev5-from-y: 120%;
+  --dev5-delay: 0s;
+  --dev5-time: 0.9s;
+  --dev5-opacity: 1;
+  --dev5-z: 1;
   
   /* ================================================================ */
+
+  /* ================================================================
+     КАРТКИ ПОСЛУГ
+
+     --card-min-height    — мінімальна висота картки (робить її витягнутим прямокутником)
+     --card-radius        — заокруглення кутів картки (0px — гострі кути)
+     --card-button-radius — заокруглення кутів кнопки "Консультація"
+     ================================================================ */
+  --card-min-height: 560px;
+  --card-radius: 28px;
+  --card-button-radius: 14px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -401,13 +412,14 @@
 .card {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
   justify-items: center;
   gap: 28px;
   overflow: hidden;
-  padding: 44px 32px 40px;
+  min-height: var(--card-min-height);
+  padding: 44px 32px 36px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 28px;
+  border-radius: var(--card-radius);
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -458,6 +470,33 @@
   font-size: 1.05rem;
   line-height: 1.7;
   color: #fff;
+}
+
+/* ---------- Кнопка "Консультація" ---------- */
+.card__button {
+  align-self: end;
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--card-button-radius);
+  background: rgba(255, 255, 255, 0.12);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s var(--ease);
+}
+
+.card__button:hover,
+.card__button:focus-visible {
+  background: #fff;
+  color: #000;
+  outline: none;
+  transform: translateY(-2px);
 }
 
 /* ---------- Зникнення з ефектом шуму ---------- */
@@ -555,6 +594,12 @@
     --dev5-height: 16%;
     --dev5-left: 56%;
     --dev5-bottom: 0%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .services {
+    --card-min-height: 0px;
   }
 }
 
