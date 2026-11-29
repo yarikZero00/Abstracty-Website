@@ -5,7 +5,6 @@ import './Header.css'
 const links = [
   { label: 'Про нас', href: '#about' },
   { label: 'Послуги', href: '#services' },
-  { label: 'Кейси', href: '#cases' },
   { label: 'Контакти', href: '#contacts' },
 ]
 
