@@ -1,0 +1,565 @@
+.services {
+  /* ================================================================
+     НАЛАШТУВАННЯ КАРТИНОК
+
+     height  — розмір (висота у % від секції, ширина підлаштується сама)
+     left / right — відступ від лівого / правого краю секції
+     bottom  — відступ від низу (можна від'ємний, наприклад -5%)
+     rotate  — кут нахилу (від'ємний — проти годинникової стрілки)
+     slide   — з якої глибини картинка виїжджає знизу
+     delay   — затримка появи (щоб картинки з'являлися по черзі)
+     ================================================================ */
+
+  /* ----- Telegram-боти: фрагмент чату ----- */
+  --chat-height: 70%;
+  --chat-right: 13%;
+  --chat-bottom: 5%;
+  --chat-rotate: 0deg;
+  --chat-slide: 45%;
+  --chat-time: 1s;
+  --chat-opacity: 1;
+
+  /* ----- Вебсайти: картинка з посиланням (зліва) ----- */
+  --url-height: 20%;
+  --url-left: 0%;
+  --url-bottom: 43%;
+  --url-rotate: 0deg;
+  --url-slide: 80%;
+  --url-delay: 0.15s;
+
+  /* ----- Вебсайти: курсор, що натискає на посилання ----- */
+  --cursor-height: 36%;
+  --cursor-left: 20%;
+  --cursor-bottom: 18%;
+  --cursor-rotate: -10deg;
+  --cursor-slide: 120%;
+  --cursor-delay: 0.15s;
+
+  /* ----- Вебсайти: ноутбук (справа) ----- */
+  --laptop-height: 51%;
+  --laptop-right: 55%;
+  --laptop-bottom: 10%;
+  --laptop-rotate: -6deg;
+  --laptop-slide: 60%;
+  --laptop-delay: 0s;
+
+  /* Швидкість виїзду картинок вебсайтів */
+  --web-time: 1s;
+
+  /* ================================================================
+     ІНТЕГРАЦІЇ ТА BACKEND: фігура з 5 картинок
+     Порядок появи: 1 → 2 → 3 → 4 → 5
+     (картинки: shape1, shape2, shape3, shape2, shape1)
+
+     Для кожної картинки N (1–5) доступні параметри:
+     --devN-height   — розмір (висота у % від секції)
+     --devN-left     — відступ від лівого краю секції
+     --devN-bottom   — відступ від низу (можна від'ємний)
+     --devN-rotate   — кут нахилу (від'ємний — проти годинникової стрілки)
+     --devN-flip     — дзеркальне відображення по горизонталі: 1 — звичайно, -1 — віддзеркалити
+     --devN-from-x   — звідки виїжджає по горизонталі (від'ємне — зліва; % від розміру самої картинки)
+     --devN-from-y   — звідки виїжджає по вертикалі (додатне — знизу)
+     --devN-delay    — затримка появи
+     --devN-time     — тривалість виїзду
+     --devN-opacity  — прозорість у кінці (0–1)
+     --devN-z        — шар (більше число — поверх інших)
+     ================================================================ */
+
+/* ----- Картинка 1 (shape1) ----- */
+--dev1-height: 26%;
+--dev1-left: 18%;
+--dev1-bottom: 1%;
+--dev1-rotate: 90deg;
+--dev1-flip: 1;
+--dev1-from-x: -120%;
+--dev1-from-y: 120%;
+--dev1-delay: 1s;
+--dev1-time: 0.9s;
+--dev1-opacity: 1;
+--dev1-z: 1;
+
+/* ----- Картинка 2 (shape2) ----- */
+--dev2-height: 45%;
+--dev2-left: 19%;
+--dev2-bottom: 3%;
+--dev2-rotate: 90deg;
+--dev2-flip: 1;
+--dev2-from-x: -150%;
+--dev2-from-y: 150%;
+--dev2-delay: 0.75s;
+--dev2-time: 0.9s;
+--dev2-opacity: 1;
+--dev2-z: 1;
+
+/* ----- Картинка 3 (shape3) ----- */
+--dev3-height: 33%;
+--dev3-left: 26%;
+--dev3-bottom: 19%;
+--dev3-rotate: 90deg;
+--dev3-flip: 1;
+--dev3-from-x: -180%;
+--dev3-from-y: 180%;
+--dev3-delay: 0.5s;
+--dev3-time: 0.9s;
+--dev3-opacity: 1;
+--dev3-z: 1;
+
+/* ----- Картинка 4 (shape2, вдруге) ----- */
+--dev4-height: 45%;
+--dev4-left: 28%;
+--dev4-bottom: 22%;
+--dev4-rotate: 90deg;
+--dev4-flip: 1;
+--dev4-from-x: -210%;
+--dev4-from-y: 150%;
+--dev4-delay: 0.25s;
+--dev4-time: 0.9s;
+--dev4-opacity: 1;
+--dev4-z: 1;
+
+/* ----- Картинка 5 (shape1, вдруге) ----- */
+--dev5-height: 28%;
+--dev5-left: 35%;
+--dev5-bottom: 42%;
+--dev5-rotate: 90deg;
+--dev5-flip: 1;
+--dev5-from-x: -240%;
+--dev5-from-y: 120%;
+--dev5-delay: 0s;
+--dev5-time: 0.9s;
+--dev5-opacity: 1;
+--dev5-z: 1;
+  
+  /* ================================================================ */
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden; /* щоб картинки не вилазили за секцію */
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Фони ---------- */
+.services__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Легке затемнення, щоб білий текст завжди читався */
+.services__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.services__bg--alt {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.services.is-telegram .services__bg--telegram,
+.services.is-websites .services__bg--websites,
+.services.is-development .services__bg--development {
+  opacity: 1;
+}
+
+/* ---------- Фото чату з Telegram-ботом ---------- */
+.services__tg {
+  position: absolute;
+  right: var(--chat-right);
+  bottom: var(--chat-bottom);
+  z-index: 1;
+  height: var(--chat-height);
+  width: auto;
+  max-width: 50%; /* щоб не заїжджало на ліву половину сторінки */
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(var(--chat-slide)) rotate(var(--chat-rotate));
+  pointer-events: none;
+  transition:
+    transform var(--chat-time) var(--ease),
+    opacity 0.8s ease;
+}
+
+.services.is-telegram .services__tg {
+  opacity: var(--chat-opacity);
+  transform: translateY(0) rotate(var(--chat-rotate));
+}
+
+/* ---------- Картинки вебсайтів (спільні правила) ---------- */
+.float {
+  position: absolute;
+  z-index: 1;
+  width: auto;
+  max-width: 45%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--web-time) var(--ease),
+    opacity 0.8s ease;
+}
+
+.services.is-websites .float {
+  opacity: 1;
+}
+
+/* Посилання */
+.float--url {
+  left: var(--url-left);
+  bottom: var(--url-bottom);
+  height: var(--url-height);
+  transform: translateY(var(--url-slide)) rotate(var(--url-rotate));
+  transition-delay: var(--url-delay);
+}
+
+.services.is-websites .float--url {
+  transform: translateY(0) rotate(var(--url-rotate));
+}
+
+/* Курсор */
+.float--cursor {
+  left: var(--cursor-left);
+  bottom: var(--cursor-bottom);
+  height: var(--cursor-height);
+  transform: translateY(var(--cursor-slide)) rotate(var(--cursor-rotate));
+  transition-delay: var(--cursor-delay);
+}
+
+.services.is-websites .float--cursor {
+  transform: translateY(0) rotate(var(--cursor-rotate));
+  /* після появи курсор "натискає" на посилання */
+  animation: click 2.4s ease-in-out 1.6s infinite;
+}
+
+/* Ноутбук */
+.float--laptop {
+  right: var(--laptop-right);
+  bottom: var(--laptop-bottom);
+  height: var(--laptop-height);
+  transform: translateY(var(--laptop-slide)) rotate(var(--laptop-rotate));
+  transition-delay: var(--laptop-delay);
+}
+
+.services.is-websites .float--laptop {
+  transform: translateY(0) rotate(var(--laptop-rotate));
+}
+
+/* Натискання курсора (окремі властивості, тому нахил не ламається) */
+@keyframes click {
+  0%,
+  70%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  80% {
+    translate: -4px -6px;
+    scale: 0.9;
+  }
+  90% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* ---------- Інтеграції та backend: 5 картинок ---------- */
+/* Спільні правила. Зсув (translate), нахил (rotate) і віддзеркалення (scale)
+   задані окремими властивостями, тому вони не заважають одне одному. */
+.dev {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate var(--dev-time) var(--ease) var(--dev-delay),
+    opacity 0.6s ease var(--dev-delay);
+}
+
+.services.is-development .dev {
+  opacity: var(--dev-opacity);
+  translate: 0 0;
+}
+
+/* Коли курсор прибрано — картинки зникають одразу, без затримки */
+.services:not(.is-development) .dev {
+  transition-delay: 0s;
+}
+
+/* Кожна картинка бере свої змінні */
+.dev--1 {
+  --dev-time: var(--dev1-time);
+  --dev-delay: var(--dev1-delay);
+  --dev-opacity: var(--dev1-opacity);
+  left: var(--dev1-left);
+  bottom: var(--dev1-bottom);
+  height: var(--dev1-height);
+  z-index: var(--dev1-z);
+  rotate: var(--dev1-rotate);
+  scale: var(--dev1-flip) 1;
+  translate: var(--dev1-from-x) var(--dev1-from-y);
+}
+
+.dev--2 {
+  --dev-time: var(--dev2-time);
+  --dev-delay: var(--dev2-delay);
+  --dev-opacity: var(--dev2-opacity);
+  left: var(--dev2-left);
+  bottom: var(--dev2-bottom);
+  height: var(--dev2-height);
+  z-index: var(--dev2-z);
+  rotate: var(--dev2-rotate);
+  scale: var(--dev2-flip) 1;
+  translate: var(--dev2-from-x) var(--dev2-from-y);
+}
+
+.dev--3 {
+  --dev-time: var(--dev3-time);
+  --dev-delay: var(--dev3-delay);
+  --dev-opacity: var(--dev3-opacity);
+  left: var(--dev3-left);
+  bottom: var(--dev3-bottom);
+  height: var(--dev3-height);
+  z-index: var(--dev3-z);
+  rotate: var(--dev3-rotate);
+  scale: var(--dev3-flip) 1;
+  translate: var(--dev3-from-x) var(--dev3-from-y);
+}
+
+.dev--4 {
+  --dev-time: var(--dev4-time);
+  --dev-delay: var(--dev4-delay);
+  --dev-opacity: var(--dev4-opacity);
+  left: var(--dev4-left);
+  bottom: var(--dev4-bottom);
+  height: var(--dev4-height);
+  z-index: var(--dev4-z);
+  rotate: var(--dev4-rotate);
+  scale: var(--dev4-flip) 1;
+  translate: var(--dev4-from-x) var(--dev4-from-y);
+}
+
+.dev--5 {
+  --dev-time: var(--dev5-time);
+  --dev-delay: var(--dev5-delay);
+  --dev-opacity: var(--dev5-opacity);
+  left: var(--dev5-left);
+  bottom: var(--dev5-bottom);
+  height: var(--dev5-height);
+  z-index: var(--dev5-z);
+  rotate: var(--dev5-rotate);
+  scale: var(--dev5-flip) 1;
+  translate: var(--dev5-from-x) var(--dev5-from-y);
+}
+
+/* У кінцевому стані зсув дорівнює нулю (специфічність вища, ніж у .dev--N) */
+.services.is-development .dev--1,
+.services.is-development .dev--2,
+.services.is-development .dev--3,
+.services.is-development .dev--4,
+.services.is-development .dev--5 {
+  translate: 0 0;
+}
+
+/* ---------- Вміст ---------- */
+.services__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 120px) 40px;
+}
+
+.services__heading {
+  margin-bottom: 56px;
+  text-align: center;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+.services__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ---------- Картки (glassmorphism) ---------- */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  gap: 28px;
+  overflow: hidden;
+  padding: 44px 32px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 0.9s ease,
+    filter 0.9s ease,
+    transform 0.9s var(--ease),
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.card.is-active {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.card:focus-visible {
+  border-color: #fff;
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em; /* щоб іконки на всіх картках були на одному рівні */
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.card__icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.card__text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #fff;
+}
+
+/* ---------- Зникнення з ефектом шуму ---------- */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: -40px; /* запас, щоб зерно можна було "трусити" без країв */
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card.is-dimmed {
+  opacity: 0;
+  filter: blur(6px) grayscale(1) contrast(1.4);
+  transform: scale(0.97);
+}
+
+.card.is-dimmed::after {
+  animation:
+    noiseFlash 0.9s ease forwards,
+    grain 0.4s steps(1) infinite;
+}
+
+@keyframes noiseFlash {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes grain {
+  0% {
+    background-position: 0 0;
+  }
+  20% {
+    background-position: -30px 18px;
+  }
+  40% {
+    background-position: 22px -26px;
+  }
+  60% {
+    background-position: -14px -10px;
+  }
+  80% {
+    background-position: 28px 24px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1000px) {
+  .services {
+    --chat-height: 45%;
+    --chat-right: 0%;
+    --chat-bottom: 0%;
+
+    --url-height: 16%;
+    --url-left: 2%;
+    --url-bottom: 6%;
+
+    --cursor-height: 8%;
+    --cursor-left: 16%;
+    --cursor-bottom: 3%;
+
+    --laptop-height: 24%;
+    --laptop-right: 2%;
+    --laptop-bottom: 4%;
+
+    /* Інтеграції та backend: менші картинки на планшетах/телефонах */
+    --dev1-height: 16%;
+    --dev1-left: 0%;
+    --dev1-bottom: 0%;
+
+    --dev2-height: 16%;
+    --dev2-left: 14%;
+    --dev2-bottom: 8%;
+
+    --dev3-height: 16%;
+    --dev3-left: 28%;
+    --dev3-bottom: 16%;
+
+    --dev4-height: 16%;
+    --dev4-left: 42%;
+    --dev4-bottom: 8%;
+
+    --dev5-height: 16%;
+    --dev5-left: 56%;
+    --dev5-bottom: 0%;
+  }
+}
+
+@media (max-width: 600px) {
+  .services__inner {
+    padding: 80px 20px;
+  }
+}
