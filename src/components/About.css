@@ -20,6 +20,9 @@
 .about__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'left tabs'
+    'stats stats';
   align-items: center;
   gap: clamp(40px, 6vw, 100px);
   max-width: 1400px;
@@ -27,6 +30,10 @@
 }
 
 /* ---------- Ліва частина ---------- */
+.about__left {
+  grid-area: left;
+}
+
 .about__label {
   display: inline-flex;
   align-items: center;
@@ -79,6 +86,7 @@
 
 /* ---------- Вкладки у стилі Chrome ---------- */
 .tabs {
+  grid-area: tabs;
   --time: 0.6s;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -133,6 +141,9 @@
   --tab-bg: var(--c);
   --tab-text: #ffffff;
   z-index: 2;
+  /* 1px власного кольору під вкладкою: ховає шов між вкладкою і панеллю,
+     при цьому сірі вкладки на панель не заходять */
+  box-shadow: 0 1px 0 var(--tab-bg);
 }
 
 .tabs__tab:focus-visible {
@@ -150,9 +161,9 @@
 .tabs__tab::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   width: 16px;
-  height: 16px;
+  height: 17px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -195,7 +206,7 @@
   grid-area: 1 / 1;
   position: relative;
   z-index: 1;
-  border-radius: 24px;
+  border-radius: 0 24px 24px 24px;
   background: var(--c);
   color: #fff;
 
@@ -205,11 +216,6 @@
   transition:
     clip-path var(--time) var(--ease),
     visibility 0s var(--time);
-}
-
-/* Під першою вкладкою кут панелі прямий */
-.tabs__panel--1 {
-  border-top-left-radius: 0;
 }
 
 /* Нова панель виїжджає зверху вниз */
@@ -255,6 +261,99 @@
     transform 0.5s ease 0.25s;
 }
 
+/* ---------- Лічильники ---------- */
+.stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Кольори взято з палітри вкладок */
+.stats__item--years {
+  --stat-c: #b300ff;
+}
+
+.stats__item--projects {
+  --stat-c: #56007b;
+}
+
+.stats__item--issues {
+  --stat-c: #111111;
+}
+
+/* Сітка: іконка стоїть у рядку з числом, підпис — під числом */
+.stats__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 4px;
+}
+
+.stats__icon {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--stat-c);
+  color: #fff;
+}
+
+.stats__icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Обгортка не впливає на розмітку: число й підпис стають елементами сітки */
+.stats__body {
+  display: contents;
+}
+
+.stats__value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--stat-c);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__label {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Текст лише для скрінрідерів */
+.stats__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- Адаптив ---------- */
 @media (max-width: 900px) {
   .about {
@@ -263,18 +362,78 @@
 
   .about__inner {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'left'
+      'stats'
+      'tabs';
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stats__item {
+    column-gap: 12px;
+    row-gap: 2px;
+  }
+
+  .stats__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .stats__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stats__value {
+    font-size: 1.5rem;
+  }
+
+  .stats__label {
+    font-size: 0.9rem;
+    line-height: 1.3;
   }
 
   .tabs__tab {
     flex: 1 1 0;
-    justify-content: center;
     min-width: 0;
-    padding: 0 10px;
+    height: auto;          /* висота за вмістом, а всі вкладки в ряду однакові завдяки stretch */
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 12px 12px 0 0;
+    justify-content: center;
+    text-align: center;
     font-size: 0.8rem;
+    line-height: 1.15;
+  }
+
+  /* Текст вкладки переноситься, якщо не вміщається */
+  .tabs__tab span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  /* Прибираємо закруглені «хвостики» вкладки */
+  .tabs__tab::before,
+  .tabs__tab::after,
+  .tabs__tab.is-active::before,
+  .tabs__tab.is-active::after {
+    content: none;
+    display: none;
   }
 
   .tabs__num {
     display: none;
+  }
+
+  /* Панель: прямі кути зверху, закруглення тільки знизу */
+  .tabs .tabs__panel {
+    border-radius: 0 0 24px 24px;
   }
 
   .tabs__text {
