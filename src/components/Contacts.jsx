@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import './Contacts.css'
 
+// Адреса бекенду. Можна перевизначити змінною VITE_API_URL (без слеша в кінці).
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'https://abstracty-backend-production.up.railway.app'
+).replace(/\/$/, '')
+
 /* ---------- Іконки (inline SVG, окремі файли не потрібні) ---------- */
 function TelegramIcon() {
   return (
@@ -57,26 +62,34 @@ export default function Contacts() {
     setResult('Надсилаємо...')
 
     const formData = new FormData(form)
-    formData.append('access_key', '11bb2394-9780-4909-ae0c-70e109cd79e5') // <-- сюди вставте свій ключ Web3Forms
-    formData.append('subject', 'Нова заявка з сайту Abstracty')
+    const payload = {
+      name: String(formData.get('name') || '').trim(),
+      phone: String(formData.get('phone') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      service: formData.get('service'),
+      message: String(formData.get('message') || '').trim() || null,
+    }
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch(`${API_URL}/form/contactus`, {
         method: 'POST',
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       })
-      const data = await response.json()
 
-      if (data.success) {
-        setStatus('success')
-        setResult('Дякуємо! Заявку надіслано, ми скоро з вами зв’яжемось.')
-        form.reset()
-        setService('')
-      } else {
+      if (!response.ok) {
+        console.error('Backend error:', response.status, await response.text())
         setStatus('error')
         setResult('Помилка. Спробуйте ще раз.')
+        return
       }
-    } catch {
+
+      setStatus('success')
+      setResult('Дякуємо! Заявку надіслано, ми скоро з вами зв’яжемось.')
+      form.reset()
+      setService('')
+    } catch (err) {
+      console.error('Network error:', err)
       setStatus('error')
       setResult('Помилка мережі. Спробуйте ще раз.')
     }
@@ -113,6 +126,7 @@ export default function Contacts() {
               </label>
               <label className="form__field">
                 <span>Послуга</span>
+                {/* value кожного option має збігатися зі Service enum на бекенді */}
                 <select
                   name="service"
                   required
@@ -122,7 +136,7 @@ export default function Contacts() {
                   <option value="" disabled>
                     Оберіть послугу
                   </option>
-                  <option value="Telegram-bot">Telegram-bot</option>
+                  <option value="Telegram-бот">Telegram-бот</option>
                   <option value="Вебсайт">Вебсайт</option>
                   <option value="Backend-розробка">Backend-розробка</option>
                 </select>
@@ -133,9 +147,6 @@ export default function Contacts() {
               <span>Повідомлення</span>
               <textarea name="message" rows="4" placeholder="Розкажіть про ваш проєкт" required />
             </label>
-
-            {/* Захист від ботів */}
-            <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} />
 
             <button type="submit" className="form__button" disabled={status === 'sending'}>
               {status === 'sending' ? 'Надсилаємо...' : 'Надіслати'}
