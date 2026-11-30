@@ -144,8 +144,10 @@ export default function Contacts() {
             </div>
 
             <label className="form__field">
-              <span>Повідомлення</span>
-              <textarea name="message" rows="4" placeholder="Розкажіть про ваш проєкт" required />
+              <span>
+                  Повідомлення <em className="form__optional">(необов’язково)</em>
+                </span>
+              <textarea name="message" rows="4" placeholder="Розкажіть про ваш проєкт" />
             </label>
 
             <button type="submit" className="form__button" disabled={status === 'sending'}>
@@ -167,11 +169,11 @@ export default function Contacts() {
               </span>
               <a
                 className="links__link"
-                href="https://t.me/zeroowich"
+                href="https://t.me/AbstractyDev"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                @zeroowich
+                @AbstractyDev
               </a>
             </li>
 

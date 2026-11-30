@@ -11,8 +11,8 @@ const navLinks = [
 const contactLinks = [
   {
     label: 'Telegram',
-    text: '@zeroowich',
-    href: 'https://t.me/zeroowich',
+    text: '@AbstractyDev',
+    href: 'https://t.me/AbstractyDev',
     external: true,
   },
   {
