@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Contacts.css'
 
 // Адреса бекенду. Можна перевизначити змінною VITE_API_URL (без слеша в кінці).
@@ -149,6 +150,14 @@ export default function Contacts() {
                 </span>
               <textarea name="message" rows="4" placeholder="Розкажіть про ваш проєкт" />
             </label>
+
+            <p className="form__consent">
+              Надсилаючи цю форму, ви погоджуєтесь з нашою{' '}
+              <Link to="/privacy" target="_blank" rel="noopener noreferrer">
+                політикою конфіденційності
+              </Link>
+              .
+            </p>
 
             <button type="submit" className="form__button" disabled={status === 'sending'}>
               {status === 'sending' ? 'Надсилаємо...' : 'Надіслати'}

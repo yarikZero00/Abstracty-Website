@@ -306,3 +306,23 @@
     font-size: 1.15rem;
   }
 }
+/* ---------- Текст про згоду з політикою конфіденційності ---------- */
+.form__consent {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.form__consent a {
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.form__consent a:hover {
+  color: var(--accent);
+}

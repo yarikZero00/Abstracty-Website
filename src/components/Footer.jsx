@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom'
 import miniLogo from '../assets/mini_logo.png'
 import './Footer.css'
 
+// Шляхи починаються з "/#", щоб навігація працювала і зі сторінки /privacy
 const navLinks = [
-  { label: 'Про нас', href: '#about' },
-  { label: 'Послуги', href: '#services' },
-  { label: 'Контакти', href: '#contacts' },
+  { label: 'Про нас', to: '/#about' },
+  { label: 'Послуги', to: '/#services' },
+  { label: 'Контакти', to: '/#contacts' },
 ]
 
 // label — назва зліва, text — те, що показується як посилання справа
@@ -42,10 +44,10 @@ export default function Footer() {
       <div className="footer__inner">
         {/* ---------- Колонка 1: логотип і опис ---------- */}
         <div className="footer__col footer__brand">
-          <a href="#top" className="footer__logo">
+          <Link to="/#top" className="footer__logo">
             <span>Abstracty</span>
             <img src={miniLogo} alt="" className="footer__logo-img" />
-          </a>
+          </Link>
           <p className="footer__text">
             Студія веб-розробки Abstracty - оцифруйте ваш бізнес
           </p>
@@ -54,9 +56,9 @@ export default function Footer() {
         {/* ---------- Колонка 2: навігація по сайту ---------- */}
         <nav className="footer__col footer__list" aria-label="Навігація по сайту">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="footer__link">
+            <Link key={link.to} to={link.to} className="footer__link">
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -80,6 +82,14 @@ export default function Footer() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* ---------- Нижня смуга: копірайт + політика конфіденційності ---------- */}
+      <div className="footer__bottom">
+        <p className="footer__copy">© 2026 Abstracty. All rights reserved.</p>
+        <Link to="/privacy" className="footer__link">
+          Політика конфіденційності
+        </Link>
       </div>
     </footer>
   )

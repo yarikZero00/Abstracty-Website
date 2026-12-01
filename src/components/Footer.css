@@ -263,3 +263,36 @@
     width: 90%;
   }
 }
+/* ---------- Нижня смуга: копірайт + політика конфіденційності ---------- */
+.footer__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: calc(100% - 80px);
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 0 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer__copy {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  color: var(--footer-text);
+}
+
+.footer__bottom .footer__link {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .footer__bottom {
+    width: calc(100% - 40px);
+    padding: 20px 0 28px;
+  }
+}
