@@ -1,5 +1,5 @@
 import Button from './Button'
-import miniLogo from '../assets/mini_logo.png' // ← новий імпорт
+import miniLogo from '../assets/mini_logo.webp' // ← новий імпорт
 import './Header.css'
 
 const links = [

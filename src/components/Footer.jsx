@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import miniLogo from '../assets/mini_logo.png'
+import miniLogo from '../assets/mini_logo.webp'
 import './Footer.css'
 
 // Шляхи починаються з "/#", щоб навігація працювала і зі сторінки /privacy

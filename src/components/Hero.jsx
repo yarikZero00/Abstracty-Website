@@ -1,6 +1,6 @@
 import Button from './Button'
-import background from '../assets/background.png'
-import logo from '../assets/logo.png'
+import background from '../assets/background.webp'
+import logo from '../assets/logo.webp'
 import './Hero.css'
 
 export default function Hero() {
