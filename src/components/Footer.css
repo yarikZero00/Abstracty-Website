@@ -6,7 +6,6 @@
 
   /* Анімація фону */
   --footer-speed: 1;      /* швидкість: 1 — звичайна, 2 — удвічі повільніше, 0.5 — удвічі швидше */
-  --footer-blur: 70px;    /* розмитість плям */
   --footer-dim: 0.3;      /* затемнення зверху (0 — світліше, 0.6 — темніше) */
   /* ================================================== */
 
@@ -36,7 +35,6 @@
 .footer__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(var(--footer-blur));
   will-change: transform;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
@@ -248,10 +246,6 @@
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 900px) {
-  .footer {
-    --footer-blur: 50px; /* легше для телефонів */
-  }
-
   .footer__inner {
     grid-template-columns: 1fr;
     gap: 36px;
